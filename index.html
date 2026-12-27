@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelvin Ferreira | Sites e cardápios digitais</title>
+<meta name="description" content="Criação de sites a partir de R$ 150 e cardápios digitais a partir de R$ 70. Peça seu orçamento pelo WhatsApp.">
+<meta name="author" content="Kelvin Ferreira">
+<meta name="theme-color" content="#09070f">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09070f;
+  --s:#14101f;
+  --l:#2b2340;
+  --p:#8b5cf6;
+  --c:#c4b5fd;
+  --t:#f7f5fc;
+  --m:#aaa3bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  background:var(--bg);
+  color:var(--t);
+  font:16px/1.6 Sora,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  width:60vmax;height:60vmax;
+  border-radius:50%;
+  z-index:-1;
+  background:radial-gradient(circle,#6d28d955,transparent 65%);
+  top:-20vmax;right:-20vmax;
+  animation:flutua 14s ease-in-out infinite alternate;
+}
+body::after{
+  top:auto;right:auto;
+  bottom:-30vmax;left:-25vmax;
+  animation-delay:-7s;
+}
+@keyframes flutua{to{transform:translate(-8vmax,7vmax)}}
+
+.w{width:min(1080px,100% - 40px);margin:auto}
+header{
+  position:sticky;top:0;z-index:9;
+  background:#09070fee;
+  border-bottom:1px solid var(--l);
+  backdrop-filter:blur(12px);
+}
+header .w{
+  display:flex;justify-content:space-between;align-items:center;
+  height:64px;
+}
+a{color:inherit;text-decoration:none}
+.logo{font-weight:800}.logo b{color:var(--p)}
+nav{display:flex;gap:22px;font-size:.9rem}
+nav a{transition:color .25s}
+nav a:hover,nav a.at{color:var(--c)}
+nav a.at{text-decoration:underline;text-underline-offset:6px}
+#menu{
+  display:none;background:none;border:1px solid var(--l);
+  color:var(--t);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;
+}
+section{padding:80px 0}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.2;margin-bottom:14px}
+h3{font-size:1.1rem}
+p{color:var(--m)}
+
+.btn{
+  display:inline-block;
+  border:1px solid var(--p);
+  background:var(--p);
+  color:#fff;
+  border-radius:12px;
+  padding:14px 22px;
+  font:600 .9rem Sora,system-ui,sans-serif;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #8b5cf666}
+.btn:active{transform:scale(.97)}
+.btn.o{background:none}
+.btn::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 35%,#fff5,transparent 65%);
+  transform:translateX(-120%);
+  transition:transform .7s;
+}
+.btn:hover::after,.btn:active::after{transform:translateX(120%)}
+
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Hero */
+.hero{
+  min-height:calc(100vh - 64px);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero .w{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:40px;align-items:center;
+}
+.hero h1 span{display:block;opacity:0;animation:entra .8s forwards}
+.hero h1 span+span{animation-delay:.2s;color:var(--c)}
+@keyframes entra{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero p{margin-top:18px;max-width:520px}
+.l{display:inline-block;opacity:0;animation:letra .7s forwards}
+@keyframes letra{from{opacity:0;transform:translateY(60%) rotate(8deg)}to{opacity:1;transform:none}}
+.rola{
+  position:absolute;bottom:14px;left:50%;
+  color:var(--c);animation:sobe 1s infinite alternate;
+  font-size:1.4rem;
+}
+@keyframes sobe{to{transform:translateY(-12px)}}
+.hero::after{
+  content:"";
+  position:absolute;left:0;bottom:12%;
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--p),transparent);
+  animation:corre 5s linear infinite;
+}
+@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* Foto com animação */
+.foto{
+  position:relative;
+  border-radius:24px;
+  border:1px solid var(--l);
+  aspect-ratio:4/5;
+  max-height:520px;
+  width:100%;
+  overflow:hidden;
+}
+.foto>img{
+  border-radius:24px;
+  width:100%;height:100%;
+  object-fit:cover;
+  animation:abre 1.3s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes abre{from{clip-path:inset(0 0 100% 0);transform:scale(1.1)}to{clip-path:inset(0);transform:none}}
+.chip{
+  position:absolute;
+  background:#14101fee;
+  border:1px solid var(--p);
+  border-radius:14px;
+  padding:10px 14px;
+  font-size:.8rem;
+  animation:sobe 3s ease-in-out infinite alternate;
+  backdrop-filter:blur(8px);
+}
+.pt{
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--c);
+  animation:sobe 3s ease-in-out infinite alternate;
+  box-shadow:0 0 12px var(--c);
+}
+
+/* Cards e grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+  margin-top:28px;
+}
+.card{
+  background:var(--s);
+  border:1px solid var(--l);
+  border-radius:18px;
+  padding:24px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--p);
+  box-shadow:0 20px 40px -15px #6d28d944;
+}
+.preco{font-size:2rem;font-weight:800}
+.card ul{list-style:none;color:var(--m);flex:1}
+.card li::before{content:"✓ ";color:var(--c)}
+
+.abas{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* Demo / imagens portfólio */
+.pic{
+  height:190px;
+  overflow:hidden;
+  border-radius:12px;
+  position:relative;
+}
+.pic img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover .pic img{transform:scale(1.1)}
+
+.selo{
+  align-self:start;
+  font-size:.72rem;
+  border:1px solid var(--c);
+  color:var(--c);
+  border-radius:20px;
+  padding:2px 10px;
+}
+
+/* Processo */
+ol{list-style:none;counter-reset:n;margin-top:24px;position:relative}
+ol li{
+  counter-increment:n;
+  display:flex;gap:16px;align-items:center;
+  padding:22px 0;
+  border-bottom:1px solid var(--l);
+  position:relative;
+}
+ol li::before{
+  content:counter(n);
+  width:44px;height:44px;flex:none;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:2px solid var(--p);
+  font-weight:800;
+  background:var(--bg);
+  position:relative;
+  z-index:2;
+  box-shadow:0 0 0 5px var(--bg);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,background .35s,color .35s,border-color .35s;
+}
+ol li.v::before{
+  background:var(--p);
+  color:#fff;
+  border-color:var(--c);
+  box-shadow:0 0 0 5px var(--bg),0 0 24px #8b5cf6aa;
+  transform:scale(1.12);
+}
+
+/* FAQ */
+details{
+  background:var(--s);
+  border:1px solid var(--l);
+  border-radius:14px;
+  margin-top:12px;
+  padding:0 20px;
+  transition:border-color .25s;
+}
+details:hover,details[open]{border-color:var(--p)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";float:right;color:var(--c);transition:transform .3s}
+details[open] summary::after{content:" −"}
+details p{padding-bottom:18px;animation:entra .4s}
+
+.fim{
+  text-align:center;
+  background:linear-gradient(160deg,#2a1558,#14101f);
+  border-radius:24px;
+  padding:48px 20px;
+}
+
+footer{padding:30px 0 100px;text-align:center;color:var(--m);font-size:.85rem}
+footer a{margin:0 8px;transition:color .2s}
+footer a:hover{color:var(--c)}
+footer div{margin:10px 0}
+
+.zap{
+  position:fixed;right:18px;bottom:18px;z-index:10;
+  width:60px;height:60px;border-radius:50%;
+  background:#25d366;
+  display:grid;place-items:center;
+  box-shadow:0 8px 24px #0008;
+  transition:transform .25s;
+  animation:pulse-zap 2.4s ease-in-out infinite;
+}
+.zap:hover{transform:scale(1.12);animation:none}
+@keyframes pulse-zap{
+  0%,100%{box-shadow:0 8px 24px #0008,0 0 0 0 #25d36666}
+  50%{box-shadow:0 8px 28px #000a,0 0 0 14px #25d36600}
+}
+
+/* Reveal animations */
+.js .r{
+  opacity:0;
+  transform:translateY(40px) scale(.97);
+  transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.js .r.v{opacity:1;transform:none}
+.js .card.r.v:hover{transform:translateY(-10px) scale(1.015)}
+
+/* Extra motion */
+.card{
+  will-change:transform;
+}
+.selo{
+  transition:transform .3s,background .3s;
+}
+.card:hover .selo{
+  transform:scale(1.05);
+  background:rgba(139,92,246,.15);
+}
+.btn{
+  will-change:transform;
+}
+.foto img{
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.foto:hover img{
+  transform:scale(1.06);
+}
+
+#prog{
+  position:fixed;top:0;left:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--p),var(--c));
+  transform-origin:0 0;transform:scaleX(0);z-index:20;
+}
+
+.vip{
+  grid-column:1/-1;
+  border:2px solid transparent;
+  background:
+    linear-gradient(var(--s),var(--s)) padding-box,
+    linear-gradient(var(--g,0deg),var(--p),#fff,#4c1d95,var(--p)) border-box;
+  animation:gira 6s linear infinite;
+}
+@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes gira{to{--g:360deg}}
+
+#como ol{position:relative}
+#como ol::before{
+  content:"";
+  position:absolute;
+  left:21px;
+  top:28px;
+  bottom:28px;
+  width:2px;
+  background:linear-gradient(to bottom,var(--p),var(--c));
+  transform-origin:top;
+  transform:scaleY(var(--f,0));
+  transition:transform .5s ease-out;
+  z-index:1;
+  border-radius:2px;
+}
+.js #como li{opacity:.25;transform:translateX(28px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js #como li.v{opacity:1;transform:none}
+
+h2::after{
+  content:"";
+  display:block;width:64px;height:3px;
+  background:var(--p);margin-top:10px;
+  transform-origin:left;transition:transform 1s .3s;
+}
+.js .r:not(.v) h2::after,.js h2.r:not(.v)::after{transform:scaleX(0)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{
+  border:1px solid var(--l);
+  border-radius:20px;
+  padding:6px 14px;
+  font-size:.82rem;
+  transition:border-color .25s,color .25s;
+}
+.tags span:hover{border-color:var(--c);color:var(--c)}
+
+/* Imagens de serviço (miniaturas) */
+.svc-img{
+  height:100px;
+  border-radius:12px;
+  overflow:hidden;
+  margin:-8px -8px 8px;
+}
+.svc-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s;
+}
+.card:hover .svc-img img{transform:scale(1.08)}
+
+@media(max-width:760px){
+  #menu{display:block}
+  nav{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    flex-direction:column;background:var(--bg);
+    padding:20px;border-bottom:1px solid var(--l);
+  }
+  nav.on{display:flex}
+  .hero .w{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  section{padding:60px 0}
+  .duo{grid-template-columns:1fr}
+  .foto{aspect-ratio:4/3}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01s!important;
+    animation-iteration-count:1!important;
+    animation-delay:0s!important;
+    transition:none!important;
+  }
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#inicio">Kelvin <b>Ferreira</b></a>
+    <button id="menu" aria-expanded="false" aria-label="Abrir menu">Menu</button>
+    <nav id="nav">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#como">Processo</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="w">
+      <div>
+        <h1 aria-label="Kelvin Ferreira">
+          <div aria-hidden="true">
+            <b class="l" style="animation-delay:0.00s">K</b><b class="l" style="animation-delay:0.06s">e</b><b class="l" style="animation-delay:0.12s">l</b><b class="l" style="animation-delay:0.18s">v</b><b class="l" style="animation-delay:0.24s">i</b><b class="l" style="animation-delay:0.30s">n</b>
+          </div>
+          <div aria-hidden="true">
+            <b class="l" style="animation-delay:0.36s">F</b><b class="l" style="animation-delay:0.42s">e</b><b class="l" style="animation-delay:0.48s">r</b><b class="l" style="animation-delay:0.54s">r</b><b class="l" style="animation-delay:0.60s">e</b><b class="l" style="animation-delay:0.66s">i</b><b class="l" style="animation-delay:0.72s">r</b><b class="l" style="animation-delay:0.78s">a</b>
+          </div>
+        </h1>
+        <h3 style="margin-top:16px;color:var(--c);animation:entra .8s .9s both">Desenvolvimento de Sites e Soluções Digitais.</h3>
+        <p style="animation:entra .8s 1.1s both">Transformando ideias em experiências digitais modernas, funcionais e desenvolvidas para destacar negócios.</p>
+        <div class="acoes" style="animation:entra .8s 1.3s both">
+          <a class="btn" data-zap href="https://wa.me/5563992123702">Solicitar orçamento</a>
+          <a class="btn o" href="#servicos">Explorar serviços</a>
+        </div>
+      </div>
+      <div class="foto" id="par">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&q=80&auto=format&fit=crop" alt="Notebook com código na tela" width="900" height="1125">
+        <div class="chip" style="top:8%;left:-6px">&lt;/&gt; Desenvolvimento web</div>
+        <div class="chip" style="bottom:10%;right:-6px;animation-delay:-1.5s">✦ Design personalizado</div>
+        <i class="pt" style="top:-10px;right:20%"></i>
+        <i class="pt" style="bottom:-12px;left:25%;animation-delay:-1s"></i>
+        <i class="pt" style="top:45%;right:-12px;animation-delay:-2s"></i>
+      </div>
+    </div>
+    <a class="rola" href="#sobre" aria-label="Rolar para baixo">↓</a>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="w r duo">
+      <div>
+        <h2>Sobre a marca</h2>
+        <p>Kelvin Ferreira cria sites e cardápios digitais com criatividade e atenção aos detalhes, adaptando cada projeto às necessidades do negócio.</p>
+        <div class="tags">
+          <span>Criatividade</span>
+          <span>Desenvolvimento web</span>
+          <span>Design personalizado</span>
+          <span>Soluções digitais</span>
+        </div>
+      </div>
+      <div class="foto">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&auto=format&fit=crop" alt="Mesa de trabalho com notebook e código" loading="lazy" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="w">
+      <h2 class="r">Serviços e valores</h2>
+      <div class="abas" role="group" aria-label="Categoria">
+        <button class="btn" data-aba="sites" aria-pressed="true">SITES</button>
+        <button class="btn o" data-aba="cardapios" aria-pressed="false">CARDÁPIOS</button>
+      </div>
+      <div class="grid" id="sites"></div>
+      <div class="grid" id="cardapios" hidden></div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio">
+    <div class="w">
+      <h2 class="r">Portfólio</h2>
+      <p class="r">Conceitos demonstrativos, não são clientes reais.</p>
+      <div class="grid">
+        <article class="card r" style="transition-delay:0.0s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&auto=format&fit=crop" alt="Hambúrguer artesanal" loading="lazy">
+          </div>
+          <span class="selo">Hamburgueria · Demonstração</span>
+          <h3>Brasa da Esquina</h3>
+          <p>Cardápio com fotos grandes e pedido rápido.</p>
+          <a class="btn o" data-zap="um projeto no estilo Brasa da Esquina">Quero um assim</a>
+        </article>
+
+        <article class="card r" style="transition-delay:0.1s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80&auto=format&fit=crop" alt="Interior de restaurante moderno" loading="lazy">
+          </div>
+          <span class="selo">Restaurante · Demonstração</span>
+          <h3>Mesa Lilás</h3>
+          <p>Ambiente em destaque e caminho para reserva.</p>
+          <a class="btn o" data-zap="um projeto no estilo Mesa Lilás">Quero um assim</a>
+        </article>
+
+        <article class="card r" style="transition-delay:0.2s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80&auto=format&fit=crop" alt="Loja de roupas" loading="lazy">
+          </div>
+          <span class="selo">Loja · Demonstração</span>
+          <h3>Loja Aurora</h3>
+          <p>Vitrine de produtos com preços claros.</p>
+          <a class="btn o" data-zap="um projeto no estilo Loja Aurora">Quero um assim</a>
+        </article>
+
+        <article class="card r" style="transition-delay:0.0s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80&auto=format&fit=crop" alt="Café e confeitaria" loading="lazy">
+          </div>
+          <span class="selo">Negócio local · Demonstração</span>
+          <h3>Bairro Vivo</h3>
+          <p>Serviços, endereço e contato em uma página.</p>
+          <a class="btn o" data-zap="um projeto no estilo Bairro Vivo">Quero um assim</a>
+        </article>
+
+        <article class="card r" style="transition-delay:0.1s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop" alt="Dashboard digital" loading="lazy">
+          </div>
+          <span class="selo">Plataforma digital · Demonstração</span>
+          <h3>Painel Orbital</h3>
+          <p>Conceito de painel com áreas de gestão.</p>
+          <a class="btn o" data-zap="um projeto no estilo Painel Orbital">Quero um assim</a>
+        </article>
+
+        <article class="card r" style="transition-delay:0.2s">
+          <div class="pic">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop" alt="Bolo de chocolate" loading="lazy">
+          </div>
+          <span class="selo">Confeitaria · Demonstração</span>
+          <h3>Doce Aurora</h3>
+          <p>Cardápio de bolos e doces com fotos e preços.</p>
+          <a class="btn o" data-zap="um projeto no estilo Doce Aurora">Quero um assim</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="como">
+    <div class="w r">
+      <h2>Processo de trabalho</h2>
+      <ol>
+        <li><div><h3>Primeiro contato</h3><p>Você conta sua ideia.</p></div></li>
+        <li><div><h3>Planejamento</h3><p>Definimos conteúdo e recursos.</p></div></li>
+        <li><div><h3>Desenvolvimento</h3><p>A página ganha forma.</p></div></li>
+        <li><div><h3>Revisão</h3><p>Conferimos e ajustamos.</p></div></li>
+        <li><div><h3>Entrega</h3><p>Você recebe o projeto.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="w r">
+      <h2>Perguntas frequentes</h2>
+      <details>
+        <summary>Como faço para contratar?</summary>
+        <p>Escolha um serviço e toque no botão para falar comigo pelo WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Sites vão de R$ 150 a R$ 500. Cardápios custam R$ 70 ou R$ 120.</p>
+      </details>
+      <details>
+        <summary>O que preciso enviar?</summary>
+        <p>Nome do negócio, textos, fotos e contatos que você quer exibir. No cardápio, também os produtos e preços.</p>
+      </details>
+      <details>
+        <summary>Qual é o prazo e a forma de pagamento?</summary>
+        <p>Combinamos na conversa, conforme o projeto escolhido.</p>
+      </details>
+      <details>
+        <summary>Hospedagem e domínio estão incluídos?</summary>
+        <p>Pergunte antes de fechar: esclarecemos o que entra no seu orçamento.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="w fim r">
+      <h2>Seu próximo projeto começa aqui.</h2>
+      <p>Conte sua ideia e vamos conversar sobre a solução digital ideal para o seu negócio.</p>
+      <p>Kelvin Ferreira · WhatsApp (63) 99212-3702</p>
+      <div class="acoes" style="justify-content:center">
+        <a class="btn" data-zap href="https://wa.me/5563992123702">FALAR PELO WHATSAPP</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <strong>Kelvin Ferreira</strong>
+    <p>Desenvolvimento de Sites e Soluções Digitais.</p>
+    <div>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <p>
+      Sites · Cardápios digitais · Projetos personalizados<br>
+      WhatsApp (63) 99212-3702<br>
+      © 2026 Kelvin Ferreira. Todos os direitos reservados.<br>
+      Fotos: Unsplash (licença livre).
+    </p>
+  </div>
+</footer>
+
+<a class="zap" data-zap href="https://wa.me/5563992123702" aria-label="Falar no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+    <path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/>
+    <path d="M9 8c0 4 3 7 7 7l1-2-3-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-3z"/>
+  </svg>
+</a>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const MSG='Olá! Conheci seu site e gostaria de solicitar um orçamento.';
+const link=extra=>'https://wa.me/5563992123702?text='+encodeURIComponent(MSG+(extra?' Tenho interesse em: '+extra+'.':''));
+
+const PLANOS={
+  sites:[
+    ['Site Básico',150,['Apresentação simples da empresa','Informações principais','Botão de contato'],'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=70&auto=format&fit=crop'],
+    ['Site Profissional',250,['Design personalizado','Várias seções','Apresentação profissional do negócio'],'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=70&auto=format&fit=crop'],
+    ['Site Animado',350,['Animações','Transições','Efeitos visuais','Experiência dinâmica'],'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&q=70&auto=format&fit=crop'],
+    ['Site Premium',500,['Design exclusivo','Animações avançadas','Funcionalidades especiais','Acabamento premium'],'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=70&auto=format&fit=crop']
+  ],
+  cardapios:[
+    ['Cardápio Básico',70,['Categorias','Produtos','Preços','Organização simples'],'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=70&auto=format&fit=crop'],
+    ['Cardápio Profissional',120,['Fotos dos produtos','Categorias organizadas','Descrições','Pedidos pelo WhatsApp'],'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=70&auto=format&fit=crop']
+  ]
+};
+
+for(const id in PLANOS){
+  $('#'+id).innerHTML=PLANOS[id].map(([n,v,l,img])=>`
+    <article class="card r">
+      <div class="svc-img"><img src="${img}" alt="${n}" loading="lazy"></div>
+      <h3>${n}</h3>
+      <div class="preco">R$ ${v}</div>
+      <ul>${l.map(i=>'<li>'+i+'</li>').join('')}</ul>
+      <a class="btn" href="${link(n)}" target="_blank" rel="noopener">Quero este</a>
+    </article>`).join('');
+}
+
+$('#sites').insertAdjacentHTML('beforeend',`
+  <article class="card vip r">
+    <span class="selo">Sob medida</span>
+    <h3>Site Personalizado</h3>
+    <div class="preco">Sob orçamento</div>
+    <p>Projetos sem limites. Soluções digitais desenvolvidas sob medida para necessidades específicas.</p>
+    <ul>
+      <li>Sites e plataformas sob medida</li>
+      <li>Sistemas com funções exclusivas</li>
+      <li>Painéis administrativos</li>
+      <li>Login e cadastro</li>
+      <li>Integrações com APIs e automações</li>
+      <li>Projetos de maior complexidade</li>
+    </ul>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5563992123702?text=${encodeURIComponent('Olá, Kelvin! Tenho interesse em desenvolver um projeto personalizado. Gostaria de apresentar minha ideia e solicitar um orçamento.')}">
+      SOLICITAR ORÇAMENTO PERSONALIZADO
+    </a>
+  </article>`);
+
+$$('[data-zap]').forEach(a=>{
+  a.href=link(a.dataset.zap||'');
+  a.target='_blank';
+  a.rel='noopener';
+});
+
+$$('[data-aba]').forEach(b=>b.onclick=()=>$$('[data-aba]').forEach(o=>{
+  const on=o===b;
+  o.classList.toggle('o',!on);
+  o.setAttribute('aria-pressed',on);
+  $('#'+o.dataset.aba).hidden=!on;
+}));
+
+const nav=$('#nav'), menu=$('#menu');
+const abrir=v=>{nav.classList.toggle('on',v);menu.setAttribute('aria-expanded',v)};
+menu.onclick=()=>abrir(!nav.classList.contains('on'));
+nav.onclick=e=>{if(e.target.tagName==='A')abrir(false)};
+
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.r').forEach(el=>obs.observe(el));
+}
+
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let t=false;
+const rolar=()=>{
+  t=false;
+  const y=scrollY;
+  $('#prog').style.transform='scaleX('+y/Math.max(1,document.body.scrollHeight-innerHeight)+')';
+  if(!calmo && y<innerHeight){
+    const par=$('#par');
+    if(par) par.style.transform='translateY('+y*.08+'px)';
+  }
+  const o=$('#como ol');
+  if(o){
+    const r=o.getBoundingClientRect();
+    o.style.setProperty('--f',Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height)));
+  }
+  let id='inicio';
+  $$('main section').forEach(s=>{
+    if(s.getBoundingClientRect().top<innerHeight*.4) id=s.id;
+  });
+  $$('#nav a').forEach(a=>a.classList.toggle('at',a.hash==='#'+id));
+};
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(rolar)}},{passive:true});
+rolar();
+
+if('IntersectionObserver' in window){
+  const p=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('v');
+  }),{threshold:.55});
+  $$('#como li').forEach(l=>p.observe(l));
+} else {
+  $$('#como li').forEach(l=>l.classList.add('v'));
+}
+</script>
+</body>
+</html>
